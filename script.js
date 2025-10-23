@@ -1,16 +1,13 @@
-const hamburgerIcon = document.querySelector("#hamburgerIcon");
+// Method 1: Export function with variable and event listener in one file
+// Often used with "anonym" functions
 
-function hamburgerToggle() {
-  console.log("Button clicked?");
+import { hamburgerToggle } from "./js/hamburgertoggle.js";
+console.log(hamburgerToggle);
 
-  const navList = document.querySelector("#navList");
-  if (navList.classList.contains("navList")) {
-    navList.classList.remove("navList");
-    navList.classList.add("hamburgerMenu");
-  } else {
-    navList.classList.remove("hamburgerMenu");
-    navList.classList.add("navList");
-  }
-}
+// Method 2: Have variable and event listener here and export only the function
 
-hamburgerIcon.addEventListener("click", hamburgerToggle);
+import { themeToggle } from "./js/themeToggle.js";
+
+const themeButton = document.querySelector("#themeButton");
+console.log(`[[FOUND]] ${themeButton} ---------------`);
+themeButton.addEventListener("click", themeToggle); // Import before use here
